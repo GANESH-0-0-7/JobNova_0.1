@@ -403,22 +403,7 @@ React 19 SPA (`frontend/src`) with:
 - `Profile` view
 - Axios clients (`api.js`, `enhancedAPI.js`) with `withCredentials: true`, a Bearer token interceptor, and 401 refresh-and-retry
 
-## 14. Troubleshooting
 
-| Symptom | Check |
-| :--- | :--- |
-| App fails at startup | PostgreSQL is running, `DB_*` values are valid, and both JWT secrets are set and ≥ 32 bytes |
-| `401` / `403` | `Authorization: Bearer <token>` is sent, the token is under 15 min old, and the user still exists |
-| CORS errors | Frontend origin is `localhost:3000` or `localhost:5173` in `SecurityConfig` |
-| `Port 8080 already in use` | Set `PORT` to a free port |
-
-## 15. Technical Challenges & Solutions
-
-| Challenge | Approach |
-| :--- | :--- |
-| Refresh token replay or theft | Rotate on every use and revoke all of a user's stored tokens when a valid but unstored token is presented |
-| Invalid status transitions and ownership leaks | `ApplicationService` validates roles and ownership, blocks employers from setting `withdrawn`, and prevents withdrawing `selected` or `rejected` applications |
-| Concurrent updates and duplicates | `@Version` optimistic locking on `Application`, plus a unique `(job_id, applicant_id)` constraint |
 
 ## 16. Contributing
 
